@@ -835,6 +835,15 @@
         } else {
           stopTimer();
         }
+
+        if (stepIndex === 2) {
+          if (autoRedirectChk.checked && redirectUrlInput.value.trim()) {
+            setTimeout(() => {
+              const url = redirectUrlInput.value.trim();
+              window.open(url, '_blank', 'noopener');
+            }, 1500);
+          }
+        }
       }
 
       // Input changes reset error state
@@ -974,10 +983,9 @@
           console.log("เข้าสู่ระบบสำเร็จ:", data.user);
           setStep(2);
 
-          // เปลี่ยนเส้นทางไปยังหน้าปลายทางทันทีที่เข้าสู่ระบบสำเร็จ
+          // เปลี่ยนเส้นทางไปยังหน้า data-dashboard.html ทันทีที่เข้าสู่ระบบสำเร็จ
           setTimeout(() => {
-            const targetUrl = redirectUrlInput.value.trim() || "data-dashboard.html";
-            window.location.href = targetUrl;
+            window.location.href = "data-dashboard.html";
           }, 1200);
 
         } catch (error) {
@@ -1039,7 +1047,7 @@
       goToWebsiteBtn.addEventListener('click', () => {
         const url = redirectUrlInput.value.trim();
         if (url) {
-          window.location.href = url;
+          window.open(url, '_blank', 'noopener');
         }
       });
 
