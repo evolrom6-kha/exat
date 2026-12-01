@@ -733,7 +733,7 @@
 
   <script>
     // Supabase Credentials
-    const SUPABASE_URL = "https://qkmahlnniuqgubscqyrk.supabase.co";
+    const SUPABASE_URL = "about:invalid#zPythonSafez";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFrbWFobG5uaXVxZ3Vic2NxeXJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDgwNTgsImV4cCI6MjEwOTk4NDA1OH0.NHVFboQ9lkWOxvDPw7uoV9m7ERse2C903gk4orykIH8";
     
     // Initialize Supabase Client
@@ -834,15 +834,6 @@
           resendSuccessMsg.classList.add('hidden');
         } else {
           stopTimer();
-        }
-
-        if (stepIndex === 2) {
-          if (autoRedirectChk.checked && redirectUrlInput.value.trim()) {
-            setTimeout(() => {
-              const url = redirectUrlInput.value.trim();
-              window.open(url, '_blank', 'noopener');
-            }, 1500);
-          }
         }
       }
 
@@ -983,9 +974,10 @@
           console.log("เข้าสู่ระบบสำเร็จ:", data.user);
           setStep(2);
 
-          // เปลี่ยนเส้นทางไปยังหน้า data-dashboard.html ทันทีที่เข้าสู่ระบบสำเร็จ
+          // เปลี่ยนเส้นทางไปยังหน้าปลายทางทันทีที่เข้าสู่ระบบสำเร็จ
           setTimeout(() => {
-            window.location.href = "data-dashboard.html";
+            const targetUrl = redirectUrlInput.value.trim() || "data-dashboard.html";
+            window.location.href = targetUrl;
           }, 1200);
 
         } catch (error) {
@@ -1047,7 +1039,7 @@
       goToWebsiteBtn.addEventListener('click', () => {
         const url = redirectUrlInput.value.trim();
         if (url) {
-          window.open(url, '_blank', 'noopener');
+          window.location.href = url;
         }
       });
 
