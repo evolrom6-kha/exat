@@ -1047,7 +1047,7 @@
       goToWebsiteBtn.addEventListener('click', () => {
         const url = redirectUrlInput.value.trim();
         if (url) {
-          window.open(url, '_blank', 'noopener');
+          window.location.href = url;
         }
       });
 
